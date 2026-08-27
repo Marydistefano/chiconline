@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>chic on-line | Boutique & Catalogo Lookbook Donna</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+
+  <!-- Google Fonts & Tailwind CSS CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              gold: '#C5A880',
+              goldDark: '#A88656',
+              goldLight: '#F5EFEB',
+              dark: '#141414',
+              surface: '#FAF8F5'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#FAF8F5] text-stone-900 min-h-screen flex flex-col antialiased">
+
+  <!-- TOP BAR ANNUNCIO -->
+  <div class="bg-stone-950 text-stone-300 text-xs py-2 px-4 text-center font-medium tracking-wide border-b border-stone-800 flex items-center justify-between">
+    <div class="hidden md:block text-stone-400">📍 Boutique & Spedizioni in Tutta Italia</div>
+    <div class="mx-auto flex items-center space-x-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-[#C5A880] animate-pulse"></span>
+      <span>Nuova Collezione 2026 • Scopri gli Outfit Indossati</span>
+    </div>
+    <div class="hidden md:flex items-center space-x-3 text-stone-400">
+      <button class="btn-open-admin hover:text-white transition flex items-center space-x-1 text-[11px]">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        <span>Area Proprietario</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- HEADER / NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200/80 transition shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo Ufficiale -->
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+          <img src="assets/images/logo.png" alt="chic on-line logo" class="h-14 w-auto object-contain">
+          <div class="hidden sm:block">
+            <span class="font-serif-luxury text-2xl font-bold tracking-wider text-stone-900 block leading-none">chic</span>
+            <span class="text-[10px] uppercase tracking-[0.3em] text-[#A88656] font-semibold block mt-0.5">on-line</span>
+          </div>
+        </div>
+
+        <!-- Barra di Ricerca Live -->
+        <div class="flex-1 max-w-md mx-4 md:mx-8">
+          <div class="relative">
+            <input 
+              type="text" 
+              id="catalogSearchInput"
+              placeholder="Cerca abito, gonna, jeans, taglia..." 
+              class="w-full pl-10 pr-4 py-2.5 bg-stone-50 hover:bg-stone-100/80 focus:bg-white text-xs md:text-sm rounded-full border border-stone-200 focus:border-[#C5A880] focus:ring-1 focus:ring-[#C5A880] outline-none transition"
+            >
+            <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <!-- Azioni Rapide Navbar -->
+        <div class="flex items-center space-x-2 sm:space-x-4">
+          <button id="btnGeneralWhatsApp" class="btn-whatsapp px-3.5 py-2 rounded-full text-xs font-semibold flex items-center space-x-1.5 shadow-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.53 1.95.814 3.064.815 3.178 0 5.767-2.587 5.768-5.766.002-3.18-2.585-5.766-5.767-5.766zm9.969 5.768c0 5.516-4.484 10-10 10-1.745 0-3.376-.452-4.802-1.246l-5.198 1.362 1.391-5.074c-.879-1.488-1.391-3.218-1.391-5.042 0-5.516 4.484-10 10-10 5.516 0 10 4.484 10 10z"/></svg>
+            <span class="hidden sm:inline">WhatsApp</span>
+          </button>
+
+          <!-- Tasto Discreto Proprietario (Icona Lucchetto) -->
+          <button class="btn-open-admin p-2 rounded-full text-stone-400 hover:text-stone-900 hover:bg-stone-100 transition" title="Area Riservata">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO LOOKBOOK BANNER -->
+  <section class="relative bg-gradient-to-r from-stone-900 via-stone-800 to-stone-900 text-white overflow-hidden py-12 md:py-20 border-b border-stone-800">
+    <div class="absolute inset-0 opacity-20 mix-blend-overlay bg-[radial-gradient(#C5A880_1px,transparent_1px)] [background-size:16px_16px]"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Testi & Presentazione -->
+        <div class="lg:col-span-7 space-y-4 md:space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#C5A880]/20 border border-[#C5A880]/40 text-[#C5A880] text-xs font-semibold tracking-wider uppercase">
+            <span>✨ Vetrina Lookbook Ufficiale</span>
+          </div>
+
+          <h1 class="font-serif-luxury text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.1]">
+            Lo Stile che Indossi,<br>
+            <span class="italic font-normal text-[#C5A880]">la Bellezza che Racconti.</span>
+          </h1>
+
+          <p class="text-stone-300 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+            Esplora la nostra vetrina online con tutti i capi indossati dalla modella. Trova l'outfit perfetto per ogni occasione e contattaci direttamente su WhatsApp per informazioni o per provarlo in negozio.
+          </p>
+
+          <div class="flex flex-wrap gap-3 justify-center lg:justify-start pt-2">
+            <a href="#catalogo" class="btn-gold px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase flex items-center space-x-2 shadow-lg">
+              <span>Esplora il Catalogo</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Lookbook Preview Grid -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
+          <div class="rounded-2xl overflow-hidden shadow-2xl border border-white/10 transform -rotate-1 hover:rotate-0 transition duration-300">
+            <img src="assets/images/looks/look_1.png" alt="Look Modella 1" class="w-full h-56 sm:h-64 object-cover object-top">
+            <div class="bg-stone-900/90 p-2 text-center text-xs font-semibold text-stone-200">Gonna Jeans & Maglia Rosa</div>
+          </div>
+          <div class="rounded-2xl overflow-hidden shadow-2xl border border-white/10 transform rotate-2 hover:rotate-0 transition duration-300 mt-4 sm:mt-6">
+            <img src="assets/images/looks/look_4.png" alt="Look Modella 2" class="w-full h-56 sm:h-64 object-cover object-top">
+            <div class="bg-stone-900/90 p-2 text-center text-xs font-semibold text-[#C5A880]">Shorts & Camicia Rosa</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE CATALOGO & VETRINA -->
+  <main id="catalogo" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+    
+    <!-- Intestazione Catalogo -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 pb-4 border-b border-stone-200 gap-4">
+      <div>
+        <span class="text-xs uppercase font-bold tracking-[0.2em] text-[#A88656] block mb-1">Lookbook Esclusivo</span>
+        <h2 class="font-serif-luxury text-3xl md:text-4xl font-bold text-stone-900">Catalogo Capi & Outfits</h2>
+      </div>
+
+      <div class="text-xs text-stone-500 font-medium">
+        Tocca un capo per vedere tutti i dettagli o ordinarlo su WhatsApp
+      </div>
+    </div>
+
+    <!-- Barra Categorie Orizzontale -->
+    <div class="relative mb-8">
+      <div id="categoryTabsContainer" class="category-scroll-bar flex space-x-2 overflow-x-auto pb-2 scroll-smooth">
+        <!-- Generato dinamicamente da app.js -->
+      </div>
+    </div>
+
+    <!-- Griglia Prodotti -->
+    <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+      <!-- Generato dinamicamente da app.js -->
+    </div>
+
+    <!-- Empty State se la ricerca non produce risultati -->
+    <div id="productsEmptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-stone-200/80 my-8">
+      <div class="w-16 h-16 bg-stone-100 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+        🔍
+      </div>
+      <h3 class="text-lg font-bold text-stone-800 mb-1">Nessun capo trovato</h3>
+      <p class="text-stone-500 text-xs md:text-sm max-w-md mx-auto mb-6">
+        Non abbiamo trovato vestiti corrispondenti ai filtri o alla ricerca selezionata.
+      </p>
+      <button onclick="App.setCategory('tutti'); document.getElementById('catalogSearchInput').value='';" class="btn-gold px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">
+        Mostra Tutti i Capi
+      </button>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-stone-950 text-stone-400 text-xs py-10 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        
+        <div class="flex items-center space-x-3">
+          <img src="assets/images/logo.png" alt="chic on-line" class="h-10 w-auto">
+          <div>
+            <div class="text-white font-serif-luxury text-lg font-bold">chic on-line</div>
+            <div class="text-[10px] text-stone-500">Boutique & Vetrina Lookbook</div>
+          </div>
+        </div>
+
+        <div class="text-center md:text-right space-y-1">
+          <div>© 2026 <strong>chic on-line</strong> • Tutti i diritti riservati.</div>
+          <div class="text-[11px] text-stone-500">
+            <button class="btn-open-admin text-[#C5A880] hover:underline font-semibold">Accesso Riservato Proprietario</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALI ==================== -->
+
+  <!-- 1. MODAL DETTAGLIO PRODOTTO & QUICK VIEW -->
+  <div id="productDetailModal" class="modal-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 hidden">
+    <div class="modal-enter bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden border border-stone-100 max-h-[92vh] flex flex-col">
+      
+      <!-- Header Modal -->
+      <div class="flex items-center justify-between p-4 border-b border-stone-100">
+        <span id="modalProductCategory" class="text-xs font-bold uppercase tracking-widest text-[#A88656]">Categoria</span>
+        <button class="btn-close-modal p-1.5 rounded-full hover:bg-stone-100 text-stone-400 hover:text-stone-700 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Contenuto Scrollabile -->
+      <div class="overflow-y-auto p-4 sm:p-6 space-y-5 flex-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+          
+          <!-- Immagine Modella -->
+          <div class="rounded-2xl overflow-hidden bg-stone-100 aspect-[3/4] relative shadow-inner">
+            <img id="modalProductImage" src="" alt="" class="w-full h-full object-cover object-top">
+          </div>
+
+          <!-- Dettagli & Info -->
+          <div class="space-y-4">
+            <div>
+              <h2 id="modalProductTitle" class="font-serif-luxury text-2xl font-bold text-stone-900 leading-tight mb-1">Titolo Capo</h2>
+              <div class="flex items-baseline space-x-3">
+                <span id="modalProductPrice" class="text-2xl font-bold text-stone-900">0.00 €</span>
+                <span id="modalProductOriginalPrice" class="text-sm line-through text-stone-400 hidden">0.00 €</span>
+              </div>
+            </div>
+
+            <!-- Descrizione -->
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-1">Descrizione</h4>
+              <p id="modalProductDescription" class="text-xs sm:text-sm text-stone-600 leading-relaxed font-light"></p>
+            </div>
+
+            <!-- Tessuto & Vestibilità -->
+            <div class="bg-stone-50 p-3.5 rounded-xl border border-stone-200/70 text-xs space-y-1.5">
+              <div><strong class="text-stone-800">Tessuto:</strong> <span id="modalProductFabric" class="text-stone-600"></span></div>
+              <div><strong class="text-stone-800">Vestibilità:</strong> <span id="modalProductFit" class="text-stone-600"></span></div>
+            </div>
+
+            <!-- Selezione Taglia -->
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-2">Taglie Disponibili</h4>
+              <div id="modalProductSizesContainer" class="flex flex-wrap gap-2">
+                <!-- Generato da app.js -->
+              </div>
+            </div>
+
+            <!-- Pulsanti di Azione -->
+            <div class="pt-2 space-y-2">
+              <button id="btnModalWhatsAppOrder" class="btn-whatsapp w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center space-x-2 shadow-md">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.53 1.95.814 3.064.815 3.178 0 5.767-2.587 5.768-5.766.002-3.18-2.585-5.766-5.767-5.766zm9.969 5.768c0 5.516-4.484 10-10 10-1.745 0-3.376-.452-4.802-1.246l-5.198 1.362 1.391-5.074c-.879-1.488-1.391-3.218-1.391-5.042 0-5.516 4.484-10 10-10 5.516 0 10 4.484 10 10z"/></svg>
+                <span>Chiedi Info / Ordina su WhatsApp</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 2. MODAL LOGIN PIN PROPRIETARIO -->
+  <div id="adminLoginModal" class="modal-backdrop fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="modal-enter bg-white w-full max-w-sm rounded-3xl shadow-2xl p-6 border border-stone-100 text-center">
+      
+      <div class="w-12 h-12 rounded-full bg-stone-900 text-white flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      </div>
+
+      <h3 class="font-serif-luxury text-xl font-bold text-stone-900">Area Riservata Proprietario</h3>
+      <p class="text-xs text-stone-500 mb-5">Inserisci il PIN di sicurezza per gestire i capi, caricare foto e modificare le categorie.</p>
+
+      <form id="adminPinForm" class="space-y-4">
+        <div>
+          <input 
+            type="password" 
+            id="adminPinInput" 
+            placeholder="Inserisci Password / PIN" 
+            maxlength="20"
+            class="w-full text-center tracking-widest text-lg font-bold py-3 bg-stone-50 rounded-xl border border-stone-300 focus:border-stone-900 focus:ring-1 focus:ring-stone-900 outline-none"
+            required
+          >
+          <p id="adminPinError" class="text-xs text-red-500 font-semibold mt-1.5 hidden"></p>
+        </div>
+
+        <div class="flex gap-2">
+          <button type="button" class="btn-close-modal w-1/2 py-2.5 rounded-xl border border-stone-300 text-stone-700 text-xs font-bold hover:bg-stone-50">
+            Annulla
+          </button>
+          <button type="submit" class="w-1/2 py-2.5 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-black transition">
+            Accedi
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- 3. MODAL DASHBOARD GESTIONE PROPRIETARIO -->
+  <div id="adminDashboardModal" class="modal-backdrop fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 hidden">
+    <div class="modal-enter bg-white w-full max-w-5xl rounded-3xl shadow-2xl overflow-hidden border border-stone-100 max-h-[94vh] flex flex-col">
+      
+      <!-- Header Dashboard -->
+      <div class="flex items-center justify-between p-4 sm:p-6 bg-stone-900 text-white">
+        <div class="flex items-center space-x-3">
+          <img src="assets/images/logo.png" alt="logo" class="h-8 w-auto">
+          <div>
+            <h2 class="font-serif-luxury text-xl font-bold">Pannello Gestione chic on-line</h2>
+            <p class="text-[11px] text-stone-400">Modifica foto, elimina capi terminati o aggiungi nuovi arrivi</p>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <button id="btnAdminLogout" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 hover:text-white text-xs font-semibold transition">
+            Esci
+          </button>
+          <button class="btn-close-modal p-1.5 rounded-full hover:bg-stone-800 text-stone-400 hover:text-white transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Statistiche Rapide -->
+      <div class="grid grid-cols-3 gap-3 p-4 bg-stone-50 border-b border-stone-200 text-center">
+        <div class="bg-white p-3 rounded-xl border border-stone-200/80">
+          <div id="adminStatTotalProducts" class="text-xl font-bold text-stone-900">0</div>
+          <div class="text-[11px] text-stone-500 uppercase font-semibold">Capi in Vetrina</div>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-stone-200/80">
+          <div id="adminStatTotalCategories" class="text-xl font-bold text-stone-900">0</div>
+          <div class="text-[11px] text-stone-500 uppercase font-semibold">Categorie Attive</div>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-stone-200/80">
+          <div id="adminStatFeatured" class="text-xl font-bold text-[#A88656]">0</div>
+          <div class="text-[11px] text-stone-500 uppercase font-semibold">In Evidenza</div>
+        </div>
+      </div>
+
+      <!-- Barra Azioni Principali -->
+      <div class="p-4 flex flex-wrap gap-2 items-center justify-between border-b border-stone-100 bg-white">
+        <div class="flex flex-wrap gap-2">
+          <button id="btnAdminNewProduct" class="btn-gold px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center space-x-1.5 shadow-sm">
+            <span>➕ Inserisci Nuovo Capo</span>
+          </button>
+          <button id="btnAdminManageCategories" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold transition flex items-center space-x-1.5">
+            <span>🏷️ Gestisci Categorie</span>
+          </button>
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <button id="btnAdminExportBackup" class="px-3 py-2 rounded-xl border border-stone-300 hover:bg-stone-50 text-stone-700 text-xs font-semibold transition" title="Scarica backup del catalogo">
+            💾 Esporta Backup
+          </button>
+          <label class="px-3 py-2 rounded-xl border border-stone-300 hover:bg-stone-50 text-stone-700 text-xs font-semibold cursor-pointer transition">
+            📥 Importa
+            <input type="file" id="adminBackupFileInput" accept=".json" class="hidden">
+          </label>
+        </div>
+      </div>
+
+      <!-- Tabella Capi Esistenti -->
+      <div class="overflow-y-auto p-4 flex-1">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-stone-200 text-stone-400 uppercase text-[10px] tracking-wider">
+              <th class="py-2.5 px-3">Foto Modella</th>
+              <th class="py-2.5 px-3">Capo & Taglie</th>
+              <th class="py-2.5 px-3">Categoria</th>
+              <th class="py-2.5 px-3">Prezzo</th>
+              <th class="py-2.5 px-3">Stato</th>
+              <th class="py-2.5 px-3 text-right">Azioni</th>
+            </tr>
+          </thead>
+          <tbody id="adminProductsTableBody">
+            <!-- Generato da admin.js -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. MODAL FORM AGGIUNTA / MODIFICA CAPO CON UPLOAD FOTO -->
+  <div id="adminProductFormModal" class="modal-backdrop fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 hidden">
+    <div class="modal-enter bg-white w-full max-w-xl rounded-3xl shadow-2xl overflow-hidden border border-stone-100 max-h-[92vh] flex flex-col">
+      
+      <div class="flex items-center justify-between p-4 border-b border-stone-100 bg-stone-50">
+        <h3 id="adminProductFormTitle" class="font-serif-luxury text-xl font-bold text-stone-900">Inserisci Nuovo Capo</h3>
+        <button class="btn-close-modal p-1.5 rounded-full hover:bg-stone-200 text-stone-500 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="adminProductForm" class="overflow-y-auto p-4 sm:p-6 space-y-4 flex-1 text-xs sm:text-sm">
+        
+        <!-- Upload Foto Modella -->
+        <div class="p-4 bg-stone-50 rounded-2xl border-2 border-dashed border-stone-300 text-center">
+          <div id="productImagePreviewBox" class="mb-3 hidden">
+            <img id="productImagePreviewImg" src="" alt="Preview" class="h-44 mx-auto rounded-xl object-cover shadow-md">
+          </div>
+
+          <label class="block cursor-pointer">
+            <span class="btn-gold inline-block px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+              📷 Carica Foto Modella dal Dispositivo
+            </span>
+            <input type="file" id="productImageFile" accept="image/*" class="hidden">
+          </label>
+          <div class="text-[11px] text-stone-400 mt-2">Oppure inserisci URL foto:</div>
+          <input 
+            type="text" 
+            id="formProductImageUrl" 
+            placeholder="https://..." 
+            class="w-full mt-1.5 px-3 py-2 bg-white rounded-lg border border-stone-200 text-xs outline-none focus:border-[#C5A880]"
+          >
+        </div>
+
+        <!-- Titolo & Categoria -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Nome del Capo *</label>
+            <input type="text" id="formProductTitle" required placeholder="es. Abito Seta Satin" class="w-full px-3 py-2 bg-stone-50 rounded-xl border border-stone-200 focus:bg-white outline-none">
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Categoria *</label>
+            <select id="formProductCategory" class="w-full px-3 py-2 bg-stone-50 rounded-xl border border-stone-200 focus:bg-white outline-none">
+              <!-- Popolato da admin.js -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Prezzi -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Prezzo (€) *</label>
+            <input type="number" step="0.50" id="formProductPrice" required placeholder="es. 10.00" class="w-full px-3 py-2 bg-stone-50 rounded-xl border border-stone-200 focus:bg-white outline-none">
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Prezzo Originale / Barrato (€)</label>
+            <input type="number" step="0.50" id="formProductOriginalPrice" placeholder="es. 19.90 (opzionale)" class="w-full px-3 py-2 bg-stone-50 rounded-xl border border-stone-200 focus:bg-white outline-none">
+          </div>
+        </div>
+
+        <!-- Taglie & Colori -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Taglie Disponibili</label>
+            <input type="text" id="formProductSizes" placeholder="es. XS, S, M, L" class="w-full px-3 py-2 bg-stone-50 rounded-xl border border-stone-200 focus:bg-white outline-none">
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Colori</label>
+            <input type="text" id="formProductColors" placeholder="es. Rosa, Nero, Bianco" class="w-full px-3 py-2 bg-stone-50 rounded-xl border border-stone-200 focus:bg-white outline-none">
+          </div>
+        </div>
+
+        <!-- Badge & In Vetrina -->
+        <div class="grid grid-cols-2 gap-3 items-center">
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Etichetta Badge</label>
+            <input type="text" id="formProductBadge" placeholder="es. Nuovo Arrivo, 5 Euro" class="w-full px-3 py-2 bg-stone-50 rounded-xl border border-stone-200 focus:bg-white outline-none">
+          </div>
+          <div class="pt-5 flex items-center space-x-2">
+            <input type="checkbox" id="formProductFeatured" class="w-4 h-4 text-stone-900 rounded border-stone-300">
+            <label for="formProductFeatured" class="font-semibold text-stone-700 text-xs cursor-pointer">Mostra in Evidenza</label>
+          </div>
+        </div>
+
+        <!-- Descrizione & Tessuto -->
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Descrizione Capo</label>
+          <textarea id="formProductDescription" rows="2" placeholder="Dettagli sul capo, scollatura, abbinamento..." class="w-full px-3 py-2 bg-stone-50 rounded-xl border border-stone-200 focus:bg-white outline-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Tessuto / Materiale</label>
+            <input type="text" id="formProductFabric" placeholder="es. 100% Cotone" class="w-full px-3 py-2 bg-stone-50 rounded-xl border border-stone-200 focus:bg-white outline-none">
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Vestibilità</label>
+            <input type="text" id="formProductFit" placeholder="es. Regolare, Aderente" class="w-full px-3 py-2 bg-stone-50 rounded-xl border border-stone-200 focus:bg-white outline-none">
+          </div>
+        </div>
+
+        <!-- Bottoni Submit -->
+        <div class="pt-4 flex gap-3">
+          <button type="button" class="btn-close-modal w-1/3 py-2.5 rounded-xl border border-stone-300 text-stone-700 font-bold hover:bg-stone-50">
+            Annulla
+          </button>
+          <button type="submit" class="btn-gold w-2/3 py-2.5 rounded-xl font-bold uppercase tracking-wider shadow-md">
+            Salva Capo nel Catalogo
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- 5. MODAL GESTIONE CATEGORIE -->
+  <div id="adminCategoryModal" class="modal-backdrop fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 hidden">
+    <div class="modal-enter bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border border-stone-100 max-h-[90vh] flex flex-col">
+      
+      <div class="flex items-center justify-between p-4 border-b border-stone-100 bg-stone-50">
+        <h3 class="font-serif-luxury text-xl font-bold text-stone-900">🏷️ Gestisci Categorie</h3>
+        <button class="btn-close-modal p-1.5 rounded-full hover:bg-stone-200 text-stone-500 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1 text-xs sm:text-sm">
+        
+        <!-- Form Nuova Categoria -->
+        <form id="adminCategoryForm" class="p-3.5 bg-stone-50 rounded-2xl border border-stone-200 space-y-3">
+          <div class="font-bold text-stone-800 text-xs">Crea Nuova Categoria</div>
+          <div class="flex gap-2">
+            <input type="text" id="newCategoryIcon" placeholder="👗" maxlength="2" class="w-12 text-center py-2 bg-white rounded-xl border border-stone-300 outline-none">
+            <input type="text" id="newCategoryName" required placeholder="Nome categoria (es. Abiti da Sera)" class="flex-1 px-3 py-2 bg-white rounded-xl border border-stone-300 outline-none">
+          </div>
+          <button type="submit" class="w-full py-2 bg-stone-900 text-white rounded-xl font-bold text-xs hover:bg-black transition">
+            + Aggiungi Categoria
+          </button>
+        </form>
+
+        <!-- Elenco Categorie -->
+        <div class="space-y-2" id="adminCategoryList">
+          <!-- Popolato da admin.js -->
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-stone-900 text-white px-5 py-3 rounded-2xl shadow-2xl border border-stone-700 flex items-center space-x-3 text-xs sm:text-sm">
+      <span class="text-base">✨</span>
+      <span id="toastMessage" class="font-medium">Operazione completata</span>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/admin.js"></script>
+  <script src="assets/js/app.js"></script>
+
+</body>
+</html>
